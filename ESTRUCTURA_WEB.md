@@ -1,127 +1,143 @@
-# ESTRUCTURA WEB — BANCO DE CHILE (BENEFICIOS)
+{
+  "empresa": "Banco de Chile",
 
-Este documento describe cómo están estructuradas las páginas de beneficios
-y dónde se encuentra cada dato relevante.
+  "descripcion": "Definición completa y definitiva de la estructura web del sitio de beneficios del Banco de Chile. Este archivo indica qué datos existen, dónde se encuentran en el HTML y qué campos deben inferirse desde texto libre. El escarbador NO inspecciona ni interpreta; solo ejecuta esta definición.",
 
-El escarbador **NO interpreta**, **NO inspecciona**, **SOLO LEE** esta definición.
+  "estructura_web": {
+    "url_raiz": "https://sitiospublicos.bancochile.cl/personas/beneficios",
 
----
+    "categorias": {
+      "sky_plus": "/alianza-travel-skyplus",
+      "sabores": "/sabores",
+      "panoramas": "/panoramas",
+      "viajes": "/viajes",
+      "mascotas": "/mascotas",
+      "bienestar": "/bienestar",
+      "sustentable": "/sustentable",
+      "catalogo": "/programa-travel",
+      "delivery": "/delivery",
+      "marcas": "/marcas"
+    },
 
-## 1. URL RAÍZ DE BENEFICIOS
-https://sitiospublicos.bancochile.cl/personas/beneficios
+    "listado": {
+      "tipo_elemento": "tarjeta_beneficio",
 
----
+      "contenedor_tarjeta": {
+        "selector": "a.card",
+        "tipo": "link",
+        "descripcion": "Cada tarjeta completa es un enlace clickeable al detalle del beneficio"
+      },
 
-## 2. ESTRUCTURA DEL LISTADO DE BENEFICIOS
+      "campos_tarjeta": {
+        "url_detalle": {
+          "fuente": "atributo",
+          "selector": "@href"
+        },
+        "comercio_nombre": {
+          "selector": "p.text-gray-dark"
+        },
+        "descuento_preview": {
+          "selector": "p.text-primary"
+        },
+        "descripcion_corta": {
+          "selector": "p.text-gray"
+        },
+        "imagen_beneficio": {
+          "selector": "img",
+          "atributo": "src"
+        }
+      },
 
-Cada beneficio se presenta como una **tarjeta clickeable**.
+      "navegacion": {
+        "accion": "seguir_href_contenedor",
+        "nota": "El botón 'Conoce Más' no se usa; el href del a.card es la fuente oficial"
+      }
+    },
 
-### 2.1 Contenedor de tarjeta
-- Tipo: enlace `<a>`
-- Selector:
+    "detalle": {
+      "url_tipo": "/personas/beneficios/detalle/{slug}",
 
+      "campos_directos": {
+        "beneficio_titulo": {
+          "selector": "h2.beneficio-title"
+        },
+        "vigencia_texto_original": {
+          "selector": "p#validez"
+        },
+        "comercio_url": {
+          "selector": "a[href^='http']",
+          "atributo": "href"
+        },
+        "imagen_beneficio": {
+          "selector": "img",
+          "atributo": "src"
+        }
+      },
 
----
+      "texto_completo": {
+        "selector": "body",
+        "uso": [
+          "condiciones_legales_completas",
+          "exclusiones_clave",
+          "uso_maximo_por_cliente",
+          "no_acumulable"
+        ]
+      }
+    }
+  },
 
-### 2.2 Campos dentro de la tarjeta
+  "campos_a_inferir_desde_texto": [
+    "vigencia_inicio",
+    "vigencia_fin",
+    "solo_un_dia",
+    "dias_semana_validos",
+    "horario_inicio",
+    "horario_fin",
+    "canal_uso",
+    "medio_pago",
+    "tarjetas_validas",
+    "cuotas",
+    "codigo_descuento",
+    "descuento_tope",
+    "direcciones",
+    "region"
+  ],
 
-| Campo | Selector / Fuente |
-|-----|------------------|
-| comercio_nombre | `p.text-gray-dark` |
-| descuento_preview | `p.text-primary` |
-| descripcion_corta | `p.text-gray` |
-| imagen_beneficio | `<img src>` |
-| url_detalle | atributo `href` del `<a.card>` |
+  "reglas_generales": {
+    "horario_no_especificado": {
+      "asumir": "todo_el_dia",
+      "valor": null
+    },
+    "vigencia_un_dia": {
+      "condicion": "texto_indica_un_solo_dia",
+      "solo_un_dia": true
+    },
+    "fecha_extraccion": {
+      "uso": "define_dia_activo_del_beneficio"
+    },
+    "multiples_beneficios": {
+      "permitido": true,
+      "descripcion": "Un comercio puede tener múltiples beneficios activos simultáneamente"
+    }
+  },
 
----
+  "categorias_validas": [
+    "sky plus",
+    "sabores",
+    "panoramas",
+    "viajes",
+    "mascotas",
+    "bienestar",
+    "sustentable",
+    "catalogo",
+    "delivery",
+    "marcas"
+  ],
 
-### 2.3 Acción de navegación
-Al hacer clic en **“Conoce Más”** se navega a la página de detalle usando:
-
-
----
-
-## 3. ESTRUCTURA DE LA PÁGINA DE DETALLE DEL BENEFICIO
-
-URL tipo:
-
-
-Ejemplo:
-https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/micoca-cola-cl
-
----
-
-### 3.1 Campos principales
-
-| Campo | Selector / Fuente |
-|-----|------------------|
-| beneficio_titulo | `h2.beneficio-title` |
-| vigencia_texto_original | `p#validez` |
-| comercio_url | `<a href target="_blank">` |
-| imagen_beneficio | `<img>` |
-
----
-
-### 3.2 Texto legal y condiciones
-
-- Fuente: contenido textual completo de la página
-- Uso:
-  - condiciones_legales_completas
-  - exclusiones_clave
-  - uso_maximo_por_cliente
-  - no_acumulable
-
----
-
-### 3.3 Datos a inferir desde texto
-
-Estos campos **NO tienen selector único** y deben extraerse desde texto:
-
-- vigencia_inicio
-- vigencia_fin
-- solo_un_dia
-- dias_semana_validos
-- horario_inicio
-- horario_fin
-- canal_uso
-- medio_pago
-- tarjetas_validas
-- cuotas
-- codigo_descuento
-- descuento_tope
-- direcciones
-- region
-
----
-
-## 4. CONSIDERACIONES IMPORTANTES
-
-- Si no se menciona horario:
-  - se asume válido todo el día
-  - se guarda `null`
-- Si la vigencia es por un solo día:
-  - `solo_un_dia = true`
-- La fecha de extracción define el día activo del beneficio
-- Los beneficios pueden durar 1 día o varios
-- Un comercio puede tener múltiples beneficios activos
-
----
-
-## 5. CATEGORIZACIÓN DEL BENEFICIO
-
-La categoría se determina por:
-- sección del sitio
-- texto descriptivo
-- contexto del comercio
-
-Valores válidos:
-- sky plus
-- sabores
-- panoramas
-- viajes
-- mascotas
-- bienestar
-- sustentable
-- catalogo
-- delivery
-- marcas
+  "principios_del_sistema": [
+    "El escarbador NO interpreta",
+    "El escarbador NO inspecciona",
+    "El escarbador NO adivina",
+    "El escarbador SOLO LEE esta definición"
+  ]
+}
